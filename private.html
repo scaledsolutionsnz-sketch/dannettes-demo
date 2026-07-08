@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Feedback | Dannette's, Balclutha</title>
+<meta name="description" content="Share private feedback with Dannette's takeaways in Balclutha.">
+<meta name="theme-color" content="#201713">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23201713'/%3E%3Ctext x='50' y='71' font-family='Georgia,serif' font-size='60' fill='%23E4572E' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand"><span class="dot"></span>Dannette&#39;s</a>
+    <nav class="nav-links"><a href="index.html">&larr; Back to site</a></nav>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="wrap">
+    <span class="badge">Private feedback</span>
+    <h1>Tell us what happened</h1>
+    <p>Thanks for being honest — this comes straight to us, not to a public page. We read every message and use it to put things right.</p>
+  </div>
+</section>
+
+<section class="band band-bone">
+  <div class="wrap">
+    <div class="form-card reveal">
+      <form id="feedbackForm" action="https://formsubmit.co/hello@dannettes.co.nz" method="POST">
+        <input type="hidden" name="_subject" value="New private feedback — Dannette's website">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none">
+
+        <div class="field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" placeholder="First and last name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@email.com" required>
+        </div>
+        <div class="field">
+          <label for="rating">Your rating</label>
+          <select id="rating" name="rating">
+            <option value="1">&#9733; 1 — Not good</option>
+            <option value="2">&#9733;&#9733; 2 — Below par</option>
+            <option value="3">&#9733;&#9733;&#9733; 3 — Okay</option>
+            <option value="4">&#9733;&#9733;&#9733;&#9733; 4 — Good</option>
+            <option value="5">&#9733;&#9733;&#9733;&#9733;&#9733; 5 — Great</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="feedback">What could we do better?</label>
+          <textarea id="feedback" name="feedback" placeholder="Tell us about your order or your visit — the food, the wait, the service. The more detail the better." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%">Send feedback</button>
+        <p style="text-align:center;color:var(--muted);font-size:.86rem;margin-top:14px">Your feedback stays private and goes straight to the owner.</p>
+      </form>
+
+      <div class="success" id="successMsg">
+        <div class="check">&#10003;</div>
+        <h2 style="font-size:1.6rem;margin-bottom:8px">Thank you</h2>
+        <p style="color:var(--muted)">We really appreciate you taking the time. Your feedback has been sent straight to us and we&#39;ll do our best to make it right.</p>
+        <a href="index.html" class="btn btn-dark" style="margin-top:22px">Back to home</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-bot" style="border:none;padding-top:0">
+      <span>&copy; <span id="yr">2026</span> Dannette&#39;s, Balclutha.</span>
+      <span><a href="terms.html" style="color:rgba(255,255,255,.6)">Terms</a> &nbsp;&middot;&nbsp; <a href="privacy.html" style="color:rgba(255,255,255,.6)">Privacy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  // Pre-fill rating from ?rating=X
+  (function(){
+    var p = new URLSearchParams(window.location.search);
+    var r = p.get('rating');
+    if(r && ['1','2','3','4','5'].indexOf(r) !== -1){
+      document.getElementById('rating').value = r;
+    }
+  })();
+  // AJAX submit → show success state (no redirect)
+  var form = document.getElementById('feedbackForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var data = new FormData(form);
+    fetch(form.action, {method:'POST', body:data, headers:{'Accept':'application/json'}})
+      .then(function(){ showSuccess(); })
+      .catch(function(){ showSuccess(); });
+  });
+  function showSuccess(){
+    form.style.display='none';
+    document.getElementById('successMsg').classList.add('show');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+</script>
+</body>
+</html>
